@@ -245,10 +245,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - [Radix UI](https://www.radix-ui.com/) for accessible primitives
 - [Tailwind CSS](https://tailwindcss.com/) for styling system
 
-## 📞 Support
-
-For support, email support@receipttracker.com or create an issue in this repository.
-
 ---
 
 Built with ❤️ for better expense tracking
