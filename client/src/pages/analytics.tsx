@@ -15,7 +15,6 @@ export default function Analytics() {
 
   const { data: categorySpending = [] } = useQuery<CategorySpending[]>({
     queryKey: ["/api/analytics/category-spending", selectedMonth],
-    queryParams: { month: selectedMonth },
   });
 
   const { data: spendingTrends = [] } = useQuery<SpendingTrend[]>({
@@ -24,7 +23,6 @@ export default function Analytics() {
 
   const { data: monthlyData } = useQuery<{ total: number }>({
     queryKey: ["/api/analytics/monthly-total", selectedMonth],
-    queryParams: { month: selectedMonth },
   });
 
   const monthlyTotal = monthlyData?.total || 0;

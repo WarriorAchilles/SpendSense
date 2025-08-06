@@ -22,13 +22,11 @@ export default function Home() {
   });
 
   const { data: monthlyData } = useQuery<{ total: number }>({
-    queryKey: ["/api/analytics/monthly-total"],
-    queryParams: { month: currentMonth },
+    queryKey: ["/api/analytics/monthly-total", currentMonth],
   });
 
   const { data: categorySpending = [] } = useQuery<CategorySpending[]>({
-    queryKey: ["/api/analytics/category-spending"],
-    queryParams: { month: currentMonth },
+    queryKey: ["/api/analytics/category-spending", currentMonth],
   });
 
   const monthlyTotal = monthlyData?.total || 0;

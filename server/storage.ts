@@ -121,6 +121,7 @@ export class MemStorage implements IStorage {
     const receipt: Receipt = { 
       ...insertReceipt, 
       id,
+      status: insertReceipt.status || "processing",
       createdAt: new Date()
     };
     this.receipts.set(id, receipt);
@@ -170,7 +171,11 @@ export class MemStorage implements IStorage {
 
   async createReceiptItem(insertItem: InsertReceiptItem): Promise<ReceiptItem> {
     const id = randomUUID();
-    const item: ReceiptItem = { ...insertItem, id };
+    const item: ReceiptItem = { 
+      ...insertItem, 
+      id,
+      quantity: insertItem.quantity || 1
+    };
     this.receiptItems.set(id, item);
     return item;
   }
@@ -213,7 +218,11 @@ export class MemStorage implements IStorage {
 
   async createBudget(insertBudget: InsertBudget): Promise<Budget> {
     const id = randomUUID();
-    const budget: Budget = { ...insertBudget, id };
+    const budget: Budget = { 
+      ...insertBudget, 
+      id,
+      spent: insertBudget.spent || "0"
+    };
     this.budgets.set(id, budget);
     return budget;
   }
